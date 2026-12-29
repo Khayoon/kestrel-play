@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#112839">
+<meta name="description" content="Ride a broom over the Far Coast. Bank past cliffs, skim the waves and climb through the clouds in Kestrel, a free 3D flight game.">
+<title>Kestrel · The Far Coast</title>
+<link rel="icon" href="./wing.svg">
+<link rel="preload" href="./title.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./game.css">
+</head>
+<body data-mode="home">
+<canvas id="view" aria-label="Kestrel, a broom flight over the Far Coast"></canvas>
+<div id="vignette"></div>
+<div class="tools">
+<button id="guide" title="Controls (F1)" aria-label="Flight controls"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 2.85q-1 .4-1 2M12 17v.1"/></svg></button>
+<button id="mute" title="Sound" aria-label="Mute sound"><svg viewBox="0 0 24 24"><path d="M4 10h4l5-4v12l-5-4H4z"/><path class="on" d="M16 9a4 4 0 0 1 0 6m2-9a8 8 0 0 1 0 12"/><path class="off" d="M17 10l4 4m0-4-4 4"/></svg></button>
+<button id="screen" title="Full screen" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
+<button id="pause" title="Pause (P)" aria-label="Pause"><svg viewBox="0 0 24 24"><path stroke-width="3" d="M9 6v12m6-12v12"/></svg></button>
+</div>
+<main id="home">
+  <div id="crest"><img src="./wing.svg" width="56" height="44" alt=""><span>THE FAR COAST</span></div>
+  <h1>Kestrel</h1>
+  <div class="rule"><i></i></div>
+  <div class="label">Launch point</div>
+  <nav aria-label="Choose a launch point">
+    <button id="prev" aria-label="Previous launch point"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div id="route" aria-live="polite">Meadow</div>
+    <button id="next" aria-label="Next launch point"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  </nav>
+  <div id="dots" role="group" aria-label="Launch points"></div>
+  <button id="fly" class="primary" disabled><span id="load" role="status">Preparing flight…</span><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>
+  <p id="problem" hidden></p>
+</main>
+<div id="hints"><span><kbd>A</kbd> <kbd>D</kbd> Bank</span><span><kbd>W</kbd> Dive</span><span><kbd>S</kbd> Climb</span><span><kbd>Shift</kbd> Boost</span><span><kbd>B</kbd> Hover</span></div>
+<div id="hud" hidden>
+  <div id="hudRoute"></div>
+  <div class="measure"><strong id="speed">0</strong> km/h <span id="alt"></span></div>
+  <div id="run"></div>
+</div>
+<div id="toast" role="status"></div>
+<div id="touch">
+<div id="stick" aria-label="Drag to steer, dive and climb"><span></span></div>
+<button id="hover">Hover</button><button id="boost">Boost</button>
+</div>
+<dialog id="sheet">
+  <div class="label" id="subheading">The Far Coast</div>
+  <h2 id="sheetTitle">Flight controls</h2>
+  <div id="keys">
+    <div><span>Bank left / right</span><kbd>A / D</kbd></div><div><span>Dive / climb</span><kbd>W / S</kbd></div>
+    <div><span>Boost</span><kbd>Shift</kbd></div><div><span>Brake to hover</span><kbd>B</kbd></div>
+    <div><span>Look around</span><kbd>C or right drag</kbd></div><div><span>Mouse steering</span><kbd>M</kbd></div>
+    <div><span>Launch point</span><kbd>1 – 4</kbd></div><div><span>Restart</span><kbd>R</kbd></div>
+    <div><span>Flight readout</span><kbd>H</kbd></div><div><span>Pause</span><kbd>P</kbd></div>
+    <div><span>Flight profile</span><kbd>F2</kbd></div><div><span>Controls</span><kbd>F1</kbd></div>
+  </div>
+  <p class="touchHelp">Drag the left stick to bank. Push up to dive or pull down to climb. Hold Boost or Hover on the right. Drag across the sky to orbit.</p>
+  <p>Fly below four metres to build a low run.</p>
+  <div class="options">
+    <button id="profile">Flight · Tuned</button>
+    <button id="readout">Readout · On</button>
+  </div>
+  <div class="actions"><button id="resume" class="primary">Back</button><button id="menu">Launch points</button></div>
+</dialog>
+<script type="module" src="./game.js"></script>
+</body>
+</html>

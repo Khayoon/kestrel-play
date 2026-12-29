@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="theme-color" content="#112839">
-<meta name="description" content="Ride a broom over the Far Coast. Bank past cliffs, skim the waves and climb through the clouds in Kestrel, a free 3D flight game.">
-<title>Kestrel · The Far Coast</title>
+<meta name="description" content="Race a broom through sunset sea stacks, wildflower valleys and a storm above the clouds. Ten time trials, one best line.">
+<title>Kestrel Races · Afterglow</title>
 <link rel="icon" href="./wing.svg">
 <link rel="preload" href="./title.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="./game.css">
+<link rel="stylesheet" href="./game.css?v=0ffc186350aa81">
 </head>
 <body data-mode="home">
-<canvas id="view" aria-label="Kestrel, a broom flight over the Far Coast"></canvas>
+<canvas id="view" aria-label="Kestrel Races, a broom flight time trial"></canvas>
 <div id="vignette"></div>
 <div class="tools">
 <button id="guide" title="Controls (F1)" aria-label="Flight controls"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 2.85q-1 .4-1 2M12 17v.1"/></svg></button>
@@ -20,49 +20,65 @@
 <button id="pause" title="Pause (P)" aria-label="Pause"><svg viewBox="0 0 24 24"><path stroke-width="3" d="M9 6v12m6-12v12"/></svg></button>
 </div>
 <main id="home">
-  <div id="crest"><img src="./wing.svg" width="56" height="44" alt=""><span>THE FAR COAST</span></div>
+  <div id="crest"><img src="./wing.svg" width="56" height="44" alt=""><span>AFTERGLOW</span></div>
   <h1>Kestrel</h1>
   <div class="rule"><i></i></div>
-  <div class="label">Launch point</div>
-  <nav aria-label="Choose a launch point">
-    <button id="prev" aria-label="Previous launch point"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-    <div id="route" aria-live="polite">Meadow</div>
-    <button id="next" aria-label="Next launch point"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  <div class="label" id="courseNo"></div>
+  <nav aria-label="Choose a course">
+    <button id="prev" aria-label="Previous course"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div id="route" aria-live="polite">Amber Sound</div>
+    <button id="next" aria-label="Next course"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
   </nav>
-  <div id="dots" role="group" aria-label="Launch points"></div>
+  <div id="dots" role="group" aria-label="Courses"></div>
   <button id="fly" class="primary" disabled><span id="load" role="status">Preparing flight…</span><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>
+  <div id="homeInfo"><button id="mode">Time trial</button><i></i><a href="./coast/">The Far Coast ↗</a></div>
   <p id="problem" hidden></p>
 </main>
-<div id="hints"><span><kbd>A</kbd> <kbd>D</kbd> Bank</span><span><kbd>W</kbd> Dive</span><span><kbd>S</kbd> Climb</span><span><kbd>Shift</kbd> Boost</span><span><kbd>B</kbd> Hover</span></div>
+<div id="hints"><span><kbd>A</kbd> <kbd>D</kbd> Bank</span><span><kbd>W</kbd> Dive</span><span><kbd>S</kbd> Climb</span><span><kbd>Shift</kbd> Toggle boost</span><span><kbd>Q</kbd> Sharp turns</span></div>
 <div id="hud" hidden>
-  <div id="hudRoute"></div>
+  <div id="hudRoute"></div><div id="assist"></div>
   <div class="measure"><strong id="speed">0</strong> km/h <span id="alt"></span></div>
   <div id="run"></div>
 </div>
+<div id="timing" hidden>
+  <div><b id="clock">00:00.00</b><span id="gateCount"></span><span id="penalty"></span></div>
+  <div id="splits"></div>
+</div>
+<div id="trace" hidden></div>
 <div id="toast" role="status"></div>
 <div id="touch">
 <div id="stick" aria-label="Drag to steer, dive and climb"><span></span></div>
-<button id="hover">Hover</button><button id="boost">Boost</button>
+<button id="sharp">Sharp</button><button id="hover">Brake</button><button id="boost">Boost</button>
 </div>
 <dialog id="sheet">
-  <div class="label" id="subheading">The Far Coast</div>
+  <div class="label" id="subheading">Afterglow</div>
   <h2 id="sheetTitle">Flight controls</h2>
   <div id="keys">
     <div><span>Bank left / right</span><kbd>A / D</kbd></div><div><span>Dive / climb</span><kbd>W / S</kbd></div>
-    <div><span>Boost</span><kbd>Shift</kbd></div><div><span>Brake to hover</span><kbd>B</kbd></div>
+    <div><span>Toggle boost</span><kbd>Shift</kbd></div><div><span>Brake to hover</span><kbd>B</kbd></div>
     <div><span>Look around</span><kbd>C or right drag</kbd></div><div><span>Mouse steering</span><kbd>M</kbd></div>
-    <div><span>Launch point</span><kbd>1 – 4</kbd></div><div><span>Restart</span><kbd>R</kbd></div>
+    <div><span>Change course</span><kbd>1 – 0</kbd></div><div><span>Restart</span><kbd>R</kbd></div>
     <div><span>Flight readout</span><kbd>H</kbd></div><div><span>Pause</span><kbd>P</kbd></div>
+    <div><span>Sharp turns</span><kbd>Q</kbd></div><div><span>Wide view</span><kbd>V</kbd></div>
+    <div><span>Slalom guide</span><kbd>L</kbd></div><div><span>Free flight</span><kbd>G</kbd></div>
+    <div><span>Afterglow</span><kbd>K</kbd></div><div><span>Demo pilot</span><kbd>T</kbd></div>
     <div><span>Flight profile</span><kbd>F2</kbd></div><div><span>Controls</span><kbd>F1</kbd></div>
   </div>
-  <p class="touchHelp">Drag the left stick to bank. Push up to dive or pull down to climb. Hold Boost or Hover on the right. Drag across the sky to orbit.</p>
-  <p>Fly below four metres to build a low run.</p>
+  <p class="touchHelp">Drag the left stick to bank. Push up to dive or pull down to climb. Tap Boost or Sharp to toggle. Hold Brake to hover. Drag across the sky to orbit.</p>
+  <p><span id="rule">Fly through all ten rings. Each miss adds three seconds.</span></p>
   <div class="options">
     <button id="profile">Flight · Tuned</button>
+    <button id="light">Afterglow · On</button>
+    <button id="viewMode">View · Close</button>
     <button id="readout">Readout · On</button>
   </div>
-  <div class="actions"><button id="resume" class="primary">Back</button><button id="menu">Launch points</button></div>
+  <div class="actions"><button id="resume" class="primary">Back</button><button id="menu">Courses</button></div>
 </dialog>
-<script type="module" src="./game.js"></script>
+<dialog id="result">
+  <div class="label" id="resultCourse"></div><h2 id="finish"></h2>
+  <div id="detail"></div><p id="record"></p>
+  <div class="actions"><button id="retry" class="primary">Race again</button><button id="another">Next course</button><button id="back">Courses</button></div>
+</dialog>
+<script type="module" src="./game.js?v=2c02f430c2d03d"></script>
 </body>
 </html>
