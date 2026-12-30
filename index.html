@@ -8,16 +8,20 @@
 <title>Kestrel Races · Quill</title>
 <link rel="icon" href="./wing.svg">
 <link rel="preload" href="./title.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="./game.css?v=0ffc186350aa81">
+<link rel="stylesheet" href="./game.css?v=40641079ff47d8">
 </head>
 <body data-mode="home">
 <canvas id="view" aria-label="Kestrel Races, a broom flight time trial"></canvas>
 <div id="vignette"></div>
 <div class="tools">
+<button id="preset" title="Switch graphics quality" aria-label="Switch graphics quality" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 19 7-12 5 8 3-5 5 9H2zM6 13l3-1 2 1"/><circle cx="17" cy="5" r="2"/></svg><span id="presetName">Graphics · High</span></button>
 <button id="guide" title="Controls (F1)" aria-label="Flight controls"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 2.85q-1 .4-1 2M12 17v.1"/></svg></button>
 <button id="mute" title="Sound" aria-label="Mute sound"><svg viewBox="0 0 24 24"><path d="M4 10h4l5-4v12l-5-4H4z"/><path class="on" d="M16 9a4 4 0 0 1 0 6m2-9a8 8 0 0 1 0 12"/><path class="off" d="M17 10l4 4m0-4-4 4"/></svg></button>
 <button id="screen" title="Full screen" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
 <button id="pause" title="Pause (P)" aria-label="Pause"><svg viewBox="0 0 24 24"><path stroke-width="3" d="M9 6v12m6-12v12"/></svg></button>
+<button id="minimal" aria-label="Hide interface" title="Hide interface (H)" aria-keyshortcuts="H">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M3 3l18 18"/></svg>
+</button>
 </div>
 <main id="home">
   <div id="crest"><img src="./wing.svg" width="56" height="44" alt=""><span>QUILL</span></div>
@@ -58,19 +62,20 @@
     <div><span>Toggle boost</span><kbd>Shift</kbd></div><div><span>Brake to hover</span><kbd>B</kbd></div>
     <div><span>Look around</span><kbd>C or right drag</kbd></div><div><span>Mouse steering</span><kbd>M</kbd></div>
     <div><span>Change course</span><kbd>1 – 0</kbd></div><div><span>Restart</span><kbd>R</kbd></div>
-    <div><span>Flight readout</span><kbd>H</kbd></div><div><span>Pause</span><kbd>P</kbd></div>
+    <div><span>Hide / show interface</span><kbd>H</kbd></div><div><span>Pause</span><kbd>P</kbd></div>
     <div><span>Sharp turns</span><kbd>Q</kbd></div><div><span>Wide view</span><kbd>V</kbd></div>
     <div><span>Slalom guide</span><kbd>L</kbd></div><div><span>Free flight</span><kbd>G</kbd></div>
     <div><span>Afterglow</span><kbd>K</kbd></div><div><span>Demo pilot</span><kbd>T</kbd></div>
     <div><span>Flight profile</span><kbd>F2</kbd></div><div><span>Controls</span><kbd>F1</kbd></div>
   </div>
-  <p class="touchHelp">Drag the left stick to bank. Push up to dive or pull down to climb. Tap Boost or Sharp to toggle. Hold Brake to hover. Drag across the sky to orbit.</p>
+  <p class="touchHelp">Drag the left stick to bank. Push up to dive or pull down to climb. Tap Boost or Sharp to toggle. Hold Brake to hover. Drag across the sky to orbit. Tap the eye to hide the interface. The same touch areas still work. Tap the faint eye at the top right to restore it.</p>
   <p><span id="rule">Fly through all ten rings. Each miss adds three seconds.</span></p>
   <div class="options">
     <button id="profile">Flight · Tuned</button>
     <button id="light">Afterglow · On</button>
     <button id="viewMode">View · Close</button>
-    <button id="readout">Readout · On</button>
+    <button id="quality" title="Switch graphics quality" disabled>Graphics · High</button>
+    <button id="readout">Interface · Full</button>
   </div>
   <div class="actions"><button id="resume" class="primary">Back</button><button id="menu">Courses</button></div>
 </dialog>
@@ -79,6 +84,6 @@
   <div id="detail"></div><p id="record"></p>
   <div class="actions"><button id="retry" class="primary">Race again</button><button id="another">Next course</button><button id="back">Courses</button></div>
 </dialog>
-<script type="module" src="./game.js?v=06b6c0ffc6a3c7"></script>
+<script type="module" src="./game.js?v=d25ce652c0e5de"></script>
 </body>
 </html>
