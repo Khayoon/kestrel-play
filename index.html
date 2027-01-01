@@ -24,7 +24,7 @@
 </button>
 </div>
 <main id="home">
-  <div id="crest"><img src="./wing.svg" width="56" height="44" alt=""><span>GALE</span></div>
+  <div id="crest"><img src="./wing.svg" width="56" height="44" alt=""><span id="lookName"></span></div>
   <h1>Kestrel</h1>
   <div class="rule"><i></i></div>
   <div class="label" id="courseNo"></div>
@@ -40,7 +40,7 @@
   <p id="problem" hidden></p>
 </main>
 <dialog id="modes" aria-labelledby="chooseTitle">
- <div class="label">Kestrel · Gale</div>
+ <div class="label" id="modeLook"></div>
  <h2 id="chooseTitle">Choose a flight</h2>
  <button data-flight="free"><b>Free Roam</b><span>Explore and try your magic</span></button>
  <button data-flight="rings"><b>Racing</b><span>Time trial through ten spell hoops</span></button>
@@ -96,7 +96,7 @@
     <div><span>Staff / bow</span><kbd>E / X</kbd></div><div><span>Cast / shoot</span><kbd>Click or F</kbd></div>
     <div><span>Add an arrow</span><kbd>Hold RMB + click</kbd></div><div><span>Fire volley</span><kbd>Release RMB</kbd></div>
   </div>
-  <p class="touchHelp">Tap Hover to stop. Move the stick sideways to turn in place. Push up to descend or pull down to rise. Tap Land for a gentle landing, Lift to hover again or Fly to move forward. Over water the broom floats above the surface.</p>
+  <p class="touchHelp">Tap Hover to stop. Move the stick sideways to turn in place. Push up to climb or down to descend. In forward flight, release to hold your angle. Tap Land for a gentle landing, Lift to hover again or Fly to move forward. Over water the broom floats above the surface.</p>
   <p>Hold Boost or Shift for up to 20 seconds. Release to recover two seconds of boost per second.</p>
   <p class="touchHelp">Tap Sharp to toggle. Drag across the sky to orbit. Tap the eye to hide or show the controls. The touch areas still work when hidden.</p>
   <p class="touchHelp">Choose Staff then Cast to clear the sky. Choose Bow and drag on the sky to aim. Tap +1 for extra arrows. Hold Fire for one second to shoot once. Slide your thumb to adjust aim or lift early to cancel. Tap the weapon again to put it away.</p>
@@ -115,6 +115,6 @@
   <div id="detail"></div><p id="record"></p>
   <div class="actions"><button id="retry" class="primary">Race again</button><button id="another">Next course</button><button id="back">Courses</button></div>
 </dialog>
-<script type="module" src="./game.js?v=e1400936b3f5ec"></script>
+<script type="module" src="./game.js?v=9d218b171c9691"></script>
 </body>
 </html>
