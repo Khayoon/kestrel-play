@@ -8,7 +8,7 @@
 <title>Kestrel Races · Gale</title>
 <link rel="icon" href="./wing.svg">
 <link rel="preload" href="./title.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="./game.css?v=3cf692c70505d8">
+<link rel="stylesheet" href="./game.css?v=76149c50bef1ea">
 </head>
 <body data-mode="home">
 <canvas id="view" aria-label="Kestrel Races, a broom flight game"></canvas>
@@ -49,10 +49,13 @@
  <button disabled><b>Story Mode</b><span>Coming soon</span></button>
  <button id="closeModes">Back</button>
 </dialog>
-<div id="hints"><span><kbd>A</kbd> <kbd>D</kbd> Bank</span><span><kbd>W</kbd> Dive</span><span><kbd>S</kbd> Climb</span><span><kbd>Shift</kbd> Toggle boost</span><span><kbd>Q</kbd> Sharp turns</span></div>
+<div id="hints"><span><kbd>A</kbd> <kbd>D</kbd> Bank</span><span><kbd>W</kbd> Dive</span><span><kbd>S</kbd> Climb</span><span><kbd>Shift</kbd> Hold to boost</span><span><kbd>Q</kbd> Sharp turns</span></div>
 <div id="hud" hidden>
   <div id="hudRoute"></div><div id="assist"></div>
   <div class="measure"><strong id="speed">0</strong> km/h <span id="alt"></span></div>
+  <div id="energy" role="meter" aria-label="Boost seconds remaining" aria-valuemin="0">
+    <span id="energyLabel">Boost</span><span class="track"></span><span id="energyTime"></span>
+  </div>
   <div id="run"></div>
   <div id="airKeys"><kbd>B</kbd> <span id="airAction">Hover</span> <kbd>Z</kbd> <span id="groundAction">Land</span></div>
 </div>
@@ -74,7 +77,7 @@
 <div id="toast" role="status"></div>
 <div id="touch">
 <div id="stick" aria-label="Drag to steer, dive and climb"><span></span></div>
-<button id="sharp">Sharp</button><button id="hover">Hover</button><button id="land">Land</button><button id="boost">Boost</button>
+<button id="sharp">Sharp</button><button id="hover">Hover</button><button id="land">Land</button><button id="boost" aria-label="Hold to boost">Boost</button>
 </div>
 <dialog id="sheet">
   <div class="label" id="subheading">Gale</div>
@@ -82,7 +85,7 @@
   <div id="keys">
     <div><span>Bank or turn in place</span><kbd>A / D</kbd></div><div><span>Descend / climb</span><kbd>W / S</kbd></div>
     <div><span>Hover / fly</span><kbd>B</kbd></div><div><span>Land / cancel / lift</span><kbd>Z</kbd></div>
-    <div><span>Toggle boost</span><kbd>Shift</kbd></div><div><span>Hold to brake</span><kbd>Alt</kbd></div>
+    <div><span>Hold to boost</span><kbd>Shift</kbd></div><div><span>Hold to brake</span><kbd>Alt</kbd></div>
     <div><span>Look around</span><kbd>C or right drag</kbd></div><div><span>Mouse steering</span><kbd>M</kbd></div>
     <div><span>Change course</span><kbd>1 – 0</kbd></div><div><span>Restart</span><kbd>R</kbd></div>
     <div><span>Hide / show interface</span><kbd>H</kbd></div><div><span>Pause</span><kbd>P</kbd></div>
@@ -94,7 +97,8 @@
     <div><span>Add an arrow</span><kbd>Hold RMB + click</kbd></div><div><span>Fire volley</span><kbd>Release RMB</kbd></div>
   </div>
   <p class="touchHelp">Tap Hover to stop. Move the stick sideways to turn in place. Push up to descend or pull down to rise. Tap Land for a gentle landing, Lift to hover again or Fly to move forward. Over water the broom floats above the surface.</p>
-  <p class="touchHelp">Tap Boost or Sharp to toggle. Drag across the sky to orbit. Tap the eye to hide or show the controls. The touch areas still work when hidden.</p>
+  <p>Hold Boost or Shift for up to 20 seconds. Release to recover two seconds of boost per second.</p>
+  <p class="touchHelp">Tap Sharp to toggle. Drag across the sky to orbit. Tap the eye to hide or show the controls. The touch areas still work when hidden.</p>
   <p class="touchHelp">Choose Staff then Cast to clear the sky. Choose Bow and drag on the sky to aim. Tap +1 for extra arrows. Hold Fire for one second to shoot once. Slide your thumb to adjust aim or lift early to cancel. Tap the weapon again to put it away.</p>
   <p><span id="rule"></span> One arrow follows the crosshair. With two, the second flies to a random point inside the ring. With three to five, every arrow picks its own random point inside the ring.</p>
   <div class="options">
@@ -111,6 +115,6 @@
   <div id="detail"></div><p id="record"></p>
   <div class="actions"><button id="retry" class="primary">Race again</button><button id="another">Next course</button><button id="back">Courses</button></div>
 </dialog>
-<script type="module" src="./game.js?v=31453145156c57"></script>
+<script type="module" src="./game.js?v=0e3db11303d597"></script>
 </body>
 </html>
