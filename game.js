@@ -3890,9 +3890,12 @@ void moveRider(inout vec3 p,inout vec3 n) {
   int kind=int(riderBind.x), lane=int(riderBind.y);
   #ifdef KESTREL_RIDER_INK
     // The browser mesh has joint and dye data in place of Unreal's ORM atlas.
-    // Tag the tunic, hair (including the scalp) and ribbon before skinning.
+    // pack.py binds the interior hair to the same joint as the face.
+    // Only that hair retains a=1, packed in riderBind.w at a scale of 4096.
+    bool head=kind==0 && lane==3;
+    bool innerHair=head && riderBind.w==4096.;
     vInkRegion=(kind==1 || kind==7)?1.:
-      (kind==2 || (kind==0 && lane==3))?2.:kind==3?3.:0.;
+      (kind==2 || innerHair)?2.:kind==3?3.:head?4.:0.;
   #endif
   float u=riderBind.z/32767., a=riderBind.w/4096.;
   float t=riderForces.x, draft=riderForces.y, drift=riderForces.z, gust=riderForces.w;
@@ -4158,6 +4161,9 @@ float fibreLine(float phase,float footprint) {
     int region=int(vInkRegion+.5);
     float cloth=region==1?smoothstep(.009,.047,a.b-max(a.r,a.g)):0.;
     float hair=region==2?1.:0.;
+    // The fringe is painted into the head mesh. Pick out its cool violet
+    // paint before lighting so a shadow on the face cannot turn into hair.
+    if(region==4) hair=smoothstep(.002,.009,a.b-a.g)*(1.-smoothstep(.08,.15,a.r));
     float ribbon=region==3?1.:0.;
     float straw=strawDensity.y;
     float visibleReeds=straw/(1.+3.*strawDensity.x);
