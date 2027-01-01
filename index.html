@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="theme-color" content="#112839">
-<meta name="description" content="Race a broom through sunset sea stacks, wildflower valleys and a storm above the clouds. Ten time trials, one best line.">
-<title>Kestrel Races · Quill</title>
+<meta name="description" content="Fly your own line through sea stacks, wildflower valleys and a storm above the clouds. Reach the light, race the rings or just explore.">
+<title>Kestrel Races · Gale</title>
 <link rel="icon" href="./wing.svg">
 <link rel="preload" href="./title.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="./game.css?v=40641079ff47d8">
+<link rel="stylesheet" href="./game.css?v=8d16e5683e82fc">
 </head>
 <body data-mode="home">
-<canvas id="view" aria-label="Kestrel Races, a broom flight time trial"></canvas>
+<canvas id="view" aria-label="Kestrel Races, a broom flight game"></canvas>
 <div id="vignette"></div>
 <div class="tools">
 <button id="preset" title="Switch graphics quality" aria-label="Switch graphics quality" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 19 7-12 5 8 3-5 5 9H2zM6 13l3-1 2 1"/><circle cx="17" cy="5" r="2"/></svg><span id="presetName">Graphics · High</span></button>
@@ -24,7 +24,7 @@
 </button>
 </div>
 <main id="home">
-  <div id="crest"><img src="./wing.svg" width="56" height="44" alt=""><span>QUILL</span></div>
+  <div id="crest"><img src="./wing.svg" width="56" height="44" alt=""><span>GALE</span></div>
   <h1>Kestrel</h1>
   <div class="rule"><i></i></div>
   <div class="label" id="courseNo"></div>
@@ -35,9 +35,20 @@
   </nav>
   <div id="dots" role="group" aria-label="Courses"></div>
   <button id="fly" class="primary" disabled><span id="load" role="status">Preparing flight…</span><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>
-  <div id="homeInfo"><button id="mode">Time trial</button><i></i><a href="./coast/">The Far Coast ↗</a></div>
+  <div id="homeInfo"><button id="mode" aria-keyshortcuts="G">Open run</button><i></i><button id="allModes">All modes</button><i></i><a href="./coast/">The Far Coast ↗</a></div>
+  <div id="objective" aria-live="polite">Reach the gold light by any route.</div>
   <p id="problem" hidden></p>
 </main>
+<dialog id="modes" aria-labelledby="chooseTitle">
+ <div class="label">Kestrel · Gale</div>
+ <h2 id="chooseTitle">Choose a flight</h2>
+ <button data-flight="free"><b>Free Roam</b><span>Explore and try your magic</span></button>
+ <button data-flight="rings"><b>Racing</b><span>Time trial through ten spell hoops</span></button>
+ <button data-flight="endless"><b>Endless</b><span>Fly through the Highlands</span></button>
+ <button data-flight="open"><b>Open run</b><span>Reach the light by any route</span></button>
+ <button disabled><b>Story Mode</b><span>Coming soon</span></button>
+ <button id="closeModes">Back</button>
+</dialog>
 <div id="hints"><span><kbd>A</kbd> <kbd>D</kbd> Bank</span><span><kbd>W</kbd> Dive</span><span><kbd>S</kbd> Climb</span><span><kbd>Shift</kbd> Toggle boost</span><span><kbd>Q</kbd> Sharp turns</span></div>
 <div id="hud" hidden>
   <div id="hudRoute"></div><div id="assist"></div>
@@ -49,13 +60,24 @@
   <div id="splits"></div>
 </div>
 <div id="trace" hidden></div>
+<div id="beacon" hidden aria-hidden="true"></div>
+<div id="targets" hidden></div>
+<div id="sight" hidden aria-hidden="true"><div id="ring" hidden></div><div id="aimPoint"></div></div>
+<div id="equipment" hidden>
+  <button id="staff" aria-keyshortcuts="E" title="Equip or stow the Sunstaff"><kbd>E</kbd>
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="6"/><circle cx="12" cy="7" r="3"/><path d="M7 13q5 6 10 0M12 16v7"/></svg>Staff</button>
+  <button id="bow" aria-keyshortcuts="X" title="Equip or stow the Gale bow"><kbd>X</kbd>
+    <svg viewBox="0 0 24 24"><path d="M3 21Q2 2 21 3L3 21M4 4l16 16m-6-1 6 1-1-6M3 8l1-4 4-1"/></svg>Bow</button>
+  <button id="addArrow" hidden aria-label="Add another arrow">+1</button><button id="action" hidden>Fire</button>
+  <span id="weaponInfo" hidden></span>
+</div>
 <div id="toast" role="status"></div>
 <div id="touch">
 <div id="stick" aria-label="Drag to steer, dive and climb"><span></span></div>
 <button id="sharp">Sharp</button><button id="hover">Brake</button><button id="boost">Boost</button>
 </div>
 <dialog id="sheet">
-  <div class="label" id="subheading">Quill</div>
+  <div class="label" id="subheading">Gale</div>
   <h2 id="sheetTitle">Flight controls</h2>
   <div id="keys">
     <div><span>Bank left / right</span><kbd>A / D</kbd></div><div><span>Dive / climb</span><kbd>W / S</kbd></div>
@@ -64,12 +86,15 @@
     <div><span>Change course</span><kbd>1 – 0</kbd></div><div><span>Restart</span><kbd>R</kbd></div>
     <div><span>Hide / show interface</span><kbd>H</kbd></div><div><span>Pause</span><kbd>P</kbd></div>
     <div><span>Sharp turns</span><kbd>Q</kbd></div><div><span>Wide view</span><kbd>V</kbd></div>
-    <div><span>Slalom guide</span><kbd>L</kbd></div><div><span>Free flight</span><kbd>G</kbd></div>
+    <div><span>Slalom guide</span><kbd>L</kbd></div><div><span>Change mode &amp; restart</span><kbd>G</kbd></div>
     <div><span>Afterglow</span><kbd>K</kbd></div><div><span>Demo pilot</span><kbd>T</kbd></div>
     <div><span>Flight profile</span><kbd>F2</kbd></div><div><span>Controls</span><kbd>F1</kbd></div>
+    <div><span>Staff / bow</span><kbd>E / X</kbd></div><div><span>Cast / shoot</span><kbd>Click or F</kbd></div>
+    <div><span>Add an arrow</span><kbd>Hold RMB + click</kbd></div><div><span>Fire volley</span><kbd>Release RMB</kbd></div>
   </div>
   <p class="touchHelp">Drag the left stick to bank. Push up to dive or pull down to climb. Tap Boost or Sharp to toggle. Hold Brake to hover. Drag across the sky to orbit. Tap the eye to hide the interface. The same touch areas still work. Tap the faint eye at the top right to restore it.</p>
-  <p><span id="rule">Fly through all ten rings. Each miss adds three seconds.</span></p>
+  <p class="touchHelp">Choose Staff then Cast to clear the sky. Choose Bow and drag on the sky to aim. Tap +1 to add arrows, then Fire. Tap the weapon again to put it away.</p>
+  <p><span id="rule"></span> With two arrows, one follows the crosshair and the other flies to a random point inside the ring.</p>
   <div class="options">
     <button id="profile">Flight · Tuned</button>
     <button id="light">Afterglow · On</button>
@@ -84,6 +109,6 @@
   <div id="detail"></div><p id="record"></p>
   <div class="actions"><button id="retry" class="primary">Race again</button><button id="another">Next course</button><button id="back">Courses</button></div>
 </dialog>
-<script type="module" src="./game.js?v=d25ce652c0e5de"></script>
+<script type="module" src="./game.js?v=975670878b2504"></script>
 </body>
 </html>
