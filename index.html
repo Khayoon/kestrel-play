@@ -8,7 +8,7 @@
 <title>Kestrel Races · Gale</title>
 <link rel="icon" href="./wing.svg">
 <link rel="preload" href="./title.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="./game.css?v=8d16e5683e82fc">
+<link rel="stylesheet" href="./game.css?v=3cf692c70505d8">
 </head>
 <body data-mode="home">
 <canvas id="view" aria-label="Kestrel Races, a broom flight game"></canvas>
@@ -54,6 +54,7 @@
   <div id="hudRoute"></div><div id="assist"></div>
   <div class="measure"><strong id="speed">0</strong> km/h <span id="alt"></span></div>
   <div id="run"></div>
+  <div id="airKeys"><kbd>B</kbd> <span id="airAction">Hover</span> <kbd>Z</kbd> <span id="groundAction">Land</span></div>
 </div>
 <div id="timing" hidden>
   <div><b id="clock">00:00.00</b><span id="gateCount"></span><span id="penalty"></span></div>
@@ -61,8 +62,7 @@
 </div>
 <div id="trace" hidden></div>
 <div id="beacon" hidden aria-hidden="true"></div>
-<div id="targets" hidden></div>
-<div id="sight" hidden aria-hidden="true"><div id="ring" hidden></div><div id="aimPoint"></div></div>
+<div id="sight" hidden aria-hidden="true"><div id="ring" hidden></div><div id="aimPoint"></div><div id="drawMeter" hidden></div></div>
 <div id="equipment" hidden>
   <button id="staff" aria-keyshortcuts="E" title="Equip or stow the Sunstaff"><kbd>E</kbd>
     <svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="6"/><circle cx="12" cy="7" r="3"/><path d="M7 13q5 6 10 0M12 16v7"/></svg>Staff</button>
@@ -74,14 +74,15 @@
 <div id="toast" role="status"></div>
 <div id="touch">
 <div id="stick" aria-label="Drag to steer, dive and climb"><span></span></div>
-<button id="sharp">Sharp</button><button id="hover">Brake</button><button id="boost">Boost</button>
+<button id="sharp">Sharp</button><button id="hover">Hover</button><button id="land">Land</button><button id="boost">Boost</button>
 </div>
 <dialog id="sheet">
   <div class="label" id="subheading">Gale</div>
   <h2 id="sheetTitle">Flight controls</h2>
   <div id="keys">
-    <div><span>Bank left / right</span><kbd>A / D</kbd></div><div><span>Dive / climb</span><kbd>W / S</kbd></div>
-    <div><span>Toggle boost</span><kbd>Shift</kbd></div><div><span>Brake to hover</span><kbd>B</kbd></div>
+    <div><span>Bank or turn in place</span><kbd>A / D</kbd></div><div><span>Descend / climb</span><kbd>W / S</kbd></div>
+    <div><span>Hover / fly</span><kbd>B</kbd></div><div><span>Land / cancel / lift</span><kbd>Z</kbd></div>
+    <div><span>Toggle boost</span><kbd>Shift</kbd></div><div><span>Hold to brake</span><kbd>Alt</kbd></div>
     <div><span>Look around</span><kbd>C or right drag</kbd></div><div><span>Mouse steering</span><kbd>M</kbd></div>
     <div><span>Change course</span><kbd>1 – 0</kbd></div><div><span>Restart</span><kbd>R</kbd></div>
     <div><span>Hide / show interface</span><kbd>H</kbd></div><div><span>Pause</span><kbd>P</kbd></div>
@@ -92,9 +93,10 @@
     <div><span>Staff / bow</span><kbd>E / X</kbd></div><div><span>Cast / shoot</span><kbd>Click or F</kbd></div>
     <div><span>Add an arrow</span><kbd>Hold RMB + click</kbd></div><div><span>Fire volley</span><kbd>Release RMB</kbd></div>
   </div>
-  <p class="touchHelp">Drag the left stick to bank. Push up to dive or pull down to climb. Tap Boost or Sharp to toggle. Hold Brake to hover. Drag across the sky to orbit. Tap the eye to hide the interface. The same touch areas still work. Tap the faint eye at the top right to restore it.</p>
-  <p class="touchHelp">Choose Staff then Cast to clear the sky. Choose Bow and drag on the sky to aim. Tap +1 to add arrows, then Fire. Tap the weapon again to put it away.</p>
-  <p><span id="rule"></span> With two arrows, one follows the crosshair and the other flies to a random point inside the ring.</p>
+  <p class="touchHelp">Tap Hover to stop. Move the stick sideways to turn in place. Push up to descend or pull down to rise. Tap Land for a gentle landing, Lift to hover again or Fly to move forward. Over water the broom floats above the surface.</p>
+  <p class="touchHelp">Tap Boost or Sharp to toggle. Drag across the sky to orbit. Tap the eye to hide or show the controls. The touch areas still work when hidden.</p>
+  <p class="touchHelp">Choose Staff then Cast to clear the sky. Choose Bow and drag on the sky to aim. Tap +1 for extra arrows. Hold Fire for one second to shoot once. Slide your thumb to adjust aim or lift early to cancel. Tap the weapon again to put it away.</p>
+  <p><span id="rule"></span> One arrow follows the crosshair. With two, the second flies to a random point inside the ring. With three to five, every arrow picks its own random point inside the ring.</p>
   <div class="options">
     <button id="profile">Flight · Tuned</button>
     <button id="light">Afterglow · On</button>
@@ -109,6 +111,6 @@
   <div id="detail"></div><p id="record"></p>
   <div class="actions"><button id="retry" class="primary">Race again</button><button id="another">Next course</button><button id="back">Courses</button></div>
 </dialog>
-<script type="module" src="./game.js?v=975670878b2504"></script>
+<script type="module" src="./game.js?v=31453145156c57"></script>
 </body>
 </html>
